@@ -1,6 +1,10 @@
 # CineSubBench
 
-CineSubBench evaluates whether language models can reconstruct a film's story and make culturally situated judgments from film-length subtitles. Its 1,012 films have complete coverage in six subtitle languages and ten national motion-picture rating systems: 6,072 tracks and 8.13 million timestamped entries. The same films support matched comparisons across tasks, languages, and countries.
+## How well do models understand a film across languages and cultures?
+
+A viewer deciding what to watch may want a spoiler-aware synopsis. A parent may want to see the dialogue behind a content warning. CineSubBench tests whether language models can reconstruct a story across a film’s full running time, identify evidence in subtitles and predict how different national rating systems classify the same film.
+
+The same 1,012 films appear in six subtitle languages and ten national rating systems. The 6,072 subtitle tracks contain 8.13 million timestamped entries.
 
 **Paper:** [CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles](https://arxiv.org/abs/2609.36218)
 
