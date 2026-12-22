@@ -2,7 +2,7 @@
 
 ## How well do models understand a film across languages and cultures?
 
-A viewer deciding what to watch may want a spoiler-aware synopsis. A parent may want to see the dialogue behind a content warning. CineSubBench tests whether language models can reconstruct a story across a film’s full running time, identify evidence in subtitles and predict how different national rating systems classify the same film.
+Film brings long-context reasoning, implicit social cues and culturally specific judgments into a single evaluation. Can a model reconstruct a story from dialogue, follow it across languages and explain which lines support a content warning? How well can it anticipate the guidance different countries give audiences about the same film?
 
 Our **MultiX** design compares seven tasks, six subtitle languages and ten national rating systems over the same 1,012 films. Holding the films constant lets us study what changes with the translation and what changes with local audience guidance. The 6,072 tracks contain 8.13 million timestamped entries.
 
