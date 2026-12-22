@@ -4,7 +4,7 @@
 
 A viewer deciding what to watch may want a spoiler-aware synopsis. A parent may want to see the dialogue behind a content warning. CineSubBench tests whether language models can reconstruct a story across a film’s full running time, identify evidence in subtitles and predict how different national rating systems classify the same film.
 
-The same 1,012 films appear in six subtitle languages and ten national rating systems. The 6,072 subtitle tracks contain 8.13 million timestamped entries.
+Our **MultiX** design compares seven tasks, six subtitle languages and ten national rating systems over the same 1,012 films. Holding the films constant lets us study what changes with the translation and what changes with local audience guidance. The 6,072 tracks contain 8.13 million timestamped entries.
 
 **Paper:** [CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles](https://arxiv.org/abs/2609.36218)
 
@@ -14,7 +14,7 @@ The same 1,012 films appear in six subtitle languages and ten national rating sy
 
 *Figure 1. Overview of CineSubBench. The same 1,012 films support matched multi-task, multilingual, and multicultural evaluation.*
 
-Subtitle timestamps preserve order, but do not identify speakers, scenes, events, motivations, or causal links. Models must recover these from short, dialogue-centered utterances distributed across the film. The benchmark tests seven tasks in two groups:
+An early remark can take on a different meaning after a revelation near the end of a film. Unlike a screenplay, a subtitle track rarely tells us who spoke or what happened between lines. Models must connect motives, relationships and events across the film. The benchmark tests seven tasks in two groups:
 
 | Task group | Tasks |
 |---|---|
@@ -22,6 +22,23 @@ Subtitle timestamps preserve order, but do not identify speakers, scenes, events
 | Cultural prediction and assessment | Age suitability, country-specific motion-picture ratings, and subtitle-grounded language-safety assessment |
 
 The first six tasks can be compared across subtitle languages; language-safety evidence is evaluated on the English track. This repository contains the evaluation code, OpenAI/Gemini/Anthropic adapters, prompts, schemas, and a 20-film sample. The complete dataset is on Hugging Face.
+
+## Reading the results
+
+- **National ratings.** When GPT-5.6 Sol missed the rating, it chose a stricter category in 90% of errors in France and 95.3% in Germany. Compared with always predicting the most common rating, its accuracy was 21.1 percentage points lower in France and 8.7 points higher in Germany (Table 45).
+- **Leaderboard stability.** Gemini 3.8 Flash led GPT-5.6 Sol by 3.34 composite points. Resampling films 10,000 times gave a 95% interval of 2.84 to 3.86 points for the difference (Table 25).
+
+### Does model size help on every task?
+
+On English subtitles, the largest Ministral model followed the narrative most closely and made the smallest age errors. The 8B model led on genre and national ratings.
+
+| Ministral (Table 53) | Narrative / 5 | Age MAE (years) | Genre F1 | National rating accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| 3B | 2.25 | 2.42 | 56.7% | 22.5% |
+| 8B | 2.55 | 1.92 | 66.7% | 36.6% |
+| 14B | 2.78 | 1.41 | 64.8% | 35.6% |
+
+[Explore the main leaderboard](https://tafseer-nayeem.github.io/CineSubBench/#leaderboard) · [Analysis beyond the scores](https://tafseer-nayeem.github.io/CineSubBench/#deep)
 
 ## Dataset
 <p><a href="https://huggingface.co/datasets/tafseer-nayeem/CineSubBench"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face" height="18" align="center"> <strong>tafseer-nayeem/CineSubBench</strong></a> · Complete dataset on Hugging Face</p>
@@ -221,6 +238,15 @@ python scripts/recover_outputs.py \
 
 CineSubBench is available exclusively for non-commercial research under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE](LICENSE).
 
-## Paper
+## Citation
 
-Mir Tafseer Nayeem, Susmoy Chakraborty, and Davood Rafiei. *CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles*. [arXiv:2609.36218](https://arxiv.org/abs/2609.36218), 2026.
+```bibtex
+@misc{nayeem2026cinesubbench,
+  title = {CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles},
+  author = {Nayeem, Mir Tafseer and Chakraborty, Susmoy and Rafiei, Davood},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2609.36218},
+  url = {https://arxiv.org/abs/2609.36218}
+}
+```
