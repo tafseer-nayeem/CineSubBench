@@ -6,7 +6,7 @@ Film brings long-context reasoning, implicit social cues and culturally specific
 
 Our **MultiX** design compares seven tasks, six subtitle languages and ten national rating systems over the same 1,012 films. Holding the films constant lets us study what changes with the translation and what changes with local audience guidance. The 6,072 tracks contain 8.13 million timestamped entries.
 
-**Paper:** [CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles](https://arxiv.org/abs/2609.36218)
+**Paper:** [CineSubBench: Evaluating How LLMs Understand Films Across Tasks, Languages, and Cultures](https://arxiv.org/abs/2609.36218)
 
 **Project website:** [CineSubBench](https://tafseer-nayeem.github.io/CineSubBench/)
 
@@ -242,7 +242,7 @@ CineSubBench is available exclusively for non-commercial research under the [Cre
 
 ```bibtex
 @misc{nayeem2026cinesubbench,
-  title = {CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles},
+  title = {CineSubBench: Evaluating How LLMs Understand Films Across Tasks, Languages, and Cultures},
   author = {Nayeem, Mir Tafseer and Chakraborty, Susmoy and Rafiei, Davood},
   year = {2026},
   archivePrefix = {arXiv},
